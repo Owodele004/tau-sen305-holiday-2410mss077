@@ -57,23 +57,64 @@
                             </div>
 
                             <p class="mb-0 mt-2">{{ $comment->body }}</p>
+                            @if(auth()->check() && auth()->id() === $comment->user_id)
+    <form method="POST"
+          action="{{ route('comments.destroy', $comment->id) }}"
+          class="mt-2">
+        @csrf
+        @method('DELETE')
+
+        <button type="submit"
+                class="btn btn-sm btn-outline-danger"
+                onclick="return confirm('Are you sure you want to delete this comment?')">
+            Delete Comment
+        </button>
+    </form>
+@endif
                         </div>
                     @empty
                         <p class="text-muted">No comments yet. Be the first to comment!</p>
                     @endforelse
 
-                    @auth
-                        <div class="mt-4">
-                            <h5>Join the discussion</h5>
-                            <p class="text-muted small">
-                                Comment submission will be available once we implement comment management.
-                            </p>
-                        </div>
-                    @else
-                        <div class="alert alert-info mt-4">
-                            <a href="{{ route('login') }}">Login</a> to participate in the discussion.
-                        </div>
-                    @endauth
+                    
+@if(session('success'))
+    <div class="alert alert-success mt-3">
+        {{ session('success') }}
+    </div>
+@endif
+
+@auth
+    <div class="mt-4">
+        <h5>Join the discussion</h5>
+
+        <form method="POST" action="{{ route('comments.store', $post->id) }}">
+            @csrf
+
+            <div class="mb-3">
+                <label class="form-label">Your Comment</label>
+                <textarea
+                    name="body"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Share your thoughts..."
+                    required>{{ old('body') }}</textarea>
+
+                @error('body')
+                    <div class="text-danger small">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Post Comment
+            </button>
+        </form>
+    </div>
+@else
+    <div class="alert alert-info mt-4">
+        <a href="{{ route('login') }}">Login</a> to participate in the discussion.
+    </div>
+@endauth
+
 
                 </div>
             </div>
