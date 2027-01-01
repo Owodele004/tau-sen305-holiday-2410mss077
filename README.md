@@ -1,59 +1,243 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TAU SEN305 – Multi-User Blog Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack multi-user blogging platform built with Laravel, PHP, and MySQL. The application provides web-based blog management and a RESTful API secured with JSON Web Tokens (JWT).
 
-## About Laravel
+## Student Information
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Name:** Abisade Owodele
+- **Matric Number:** 2410MSS077
+- **Course:** SEN 305
+- **Framework:** Laravel 12
+- **Language:** PHP 8.3.38
+- **Composer:** 2.11.4
+- **Database:** MySQL
+- **API Authentication:** JWT
+- **Frontend:** Blade and Bootstrap
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Web Application
+- User registration, login, and logout.
+- Public homepage displaying published blog posts.
+- Individual blog post pages.
+- Search posts by title and body.
+- Filter posts by category.
+- Create, edit, and delete personal blog posts.
+- Publish posts or save them as drafts.
+- Add comments to published posts.
+- Delete personal comments.
+- Pagination and form validation.
+- Ownership protection for posts and comments.
 
-## Learning Laravel
+### RESTful API
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+The API uses the `/api/v1` prefix and returns JSON responses.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Authentication**
+- User registration.
+- User login.
+- Retrieve authenticated user details.
+- Refresh JWT access tokens.
+- Logout.
 
-## Laravel Sponsors
+**Blog API**
+- Retrieve all published posts.
+- Retrieve individual published posts.
+- Search posts.
+- Filter posts by category.
+- Create posts.
+- Update personal posts.
+- Delete personal posts.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Category API**
+- Retrieve all categories.
 
-### Premium Partners
+**Comment API**
+- Add comments to published posts.
+- Delete personal comments.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Security
+- JWT-based API authentication.
+- Protected API endpoints.
+- Ownership verification to prevent unauthorized modifications.
+- Request validation.
+- Appropriate HTTP response codes, including 401, 403, 404, and 422.
 
-## Contributing
+## Project Structure
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```text
+tau-sen305-holiday-2410mss077/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Resources/
+│   └── Models/
+├── bootstrap/
+├── config/
+├── database/
+│   ├── factories/
+│   ├── migrations/
+│   └── seeders/
+├── docs/
+│   └── api_collection.json
+├── public/
+├── resources/
+│   └── views/
+├── routes/
+│   ├── api.php
+│   └── web.php
+├── screenshots/
+├── tests/
+├── .env.example
+└── README.md
+```
 
-## Code of Conduct
+## Installation and Setup
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Requirements
+- PHP 8.3 or later
+- Composer
+- MySQL
+- Node.js and npm
+- Laragon or another compatible local development environment
 
-## Security Vulnerabilities
+### 1. Clone the repository
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/Owodele004/tau-sen305-holiday-2410mss077.git
+```
 
-## License
+### 2. Enter the project directory
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cd tau-sen305-holiday-2410mss077
+```
+
+### 3. Install dependencies
+
+```bash
+composer install
+npm install
+```
+
+### 4. Configure environment variables
+
+Copy `.env.example` to `.env` and configure your database credentials:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=tau_sen305_blog
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Create the `tau_sen305_blog` database in MySQL.
+
+### 5. Generate application key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Run database migrations and seeders
+
+```bash
+php artisan migrate --seed
+```
+
+### 7. Generate JWT secret
+
+```bash
+php artisan jwt:secret
+```
+
+### 8. Build frontend assets
+
+```bash
+npm run build
+```
+
+### 9. Start the development server
+
+```bash
+php artisan serve
+```
+
+Open the application at:
+
+`http://127.0.0.1:8000`
+
+## API Endpoints
+
+Base URL: `http://127.0.0.1:8000/api/v1`
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/auth/register` | Public |
+| POST | `/auth/login` | Public |
+| GET | `/auth/me` | Protected |
+| POST | `/auth/refresh` | Protected |
+| POST | `/auth/logout` | Protected |
+| GET | `/categories` | Public |
+| GET | `/posts` | Public |
+| GET | `/posts/{post}` | Public |
+| POST | `/posts` | Protected |
+| PUT | `/posts/{post}` | Protected |
+| DELETE | `/posts/{post}` | Protected |
+| POST | `/posts/{post}/comments` | Protected |
+| DELETE | `/comments/{comment}` | Protected |
+
+### API Authentication
+
+Protected endpoints require a JWT access token.
+
+In Postman, select:
+
+`Authorization → Bearer Token`
+
+Paste the access token returned by the login endpoint.
+
+### Search and Filtering Examples
+
+Search posts:
+
+```text
+GET /api/v1/posts?search=Laravel
+```
+
+Filter posts by category:
+
+```text
+GET /api/v1/posts?category=technology
+```
+
+## API Testing
+
+The project includes a Postman collection containing the API requests.
+
+Import the collection from:
+
+```text
+docs/api_collection.json
+```
+
+The collection covers authentication, public endpoints, post management, and comment management.
+
+## Database Structure
+
+The application uses four main database tables:
+
+- **users:** Stores registered user information.
+- **categories:** Stores blog post categories.
+- **posts:** Stores blog posts, their authors, categories, and publication status.
+- **comments:** Stores comments associated with posts and users.
+
+Eloquent relationships are used to manage associations between these models.
+
+## Screenshots
+
+Application screenshots and API testing evidence are stored in the `screenshots/` directory.
+
+GitHub: https://github.com/Owodele004
